@@ -4,13 +4,13 @@ Lightweight, **zero-dependency** KDE Plasma 6 (**Breeze Dark & Breeze Light**) U
 
 > **RU:** Лёгкая, полностью портативная библиотека UI-компонентов и кастомных окон в стиле **KDE Plasma 6 (Breeze Dark & Breeze Light)** для **.NET 10 WPF** без единого стороннего NuGet-пакета.
 
-![Breeze Dark — Sidg.Demo](site/assets/breeze-dark.png)
+![Breeze Dark — Sidg.Demo](assets/breeze-dark.png)
 
 ## Try it
 
-- **Web demo:** open `site/index.html` in a browser after cloning the repository. The interactive preview works offline.
-- **Windows:** download the [starter project](site/downloads/Sidg.Hello.zip), extract it, and run `dotnet run` from `Sidg.Hello` with the .NET 10 SDK installed.
-- **Library:** [Sidg.Breeze.Wpf.1.0.0.nupkg](site/downloads/Sidg.Breeze.Wpf.1.0.0.nupkg).
+- **Web demo:** open `index.html` in a browser after cloning the repository. The interactive preview works offline.
+- **Windows:** download the [starter project](downloads/Sidg.Hello.zip), extract it, and run `dotnet run` from `Sidg.Hello` with the .NET 10 SDK installed.
+- **Library:** [Sidg.Breeze.Wpf.1.0.0.nupkg](downloads/Sidg.Breeze.Wpf.1.0.0.nupkg).
 
 ## Structure
 
@@ -36,4 +36,4 @@ dotnet pack src\Sidg.Breeze.Wpf\Sidg.Breeze.Wpf.csproj -c Release -o artifacts
 
 ## License
 
-See [LICENSE](LICENSE) for the terms, including the visible attribution requirement for distributed applications. Noto Sans is distributed under the [SIL Open Font License](site/assets/fonts/OFL-noto.txt).
+See [LICENSE](LICENSE) for the terms, including the visible attribution requirement for distributed applications. Noto Sans is distributed under the [SIL Open Font License](assets/fonts/OFL-noto.txt).
