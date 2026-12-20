@@ -1,0 +1,89 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ==================== KIRIGAMI.UNITS DESIGN TOKENS ==================== -->
+    <sys:Double x:Key="Breeze.SmallSpacing">4</sys:Double>
+    <sys:Double x:Key="Breeze.MediumSpacing">6</sys:Double>
+    <sys:Double x:Key="Breeze.LargeSpacing">8</sys:Double>
+    <sys:Double x:Key="Breeze.GridUnit">18</sys:Double>
+
+    <CornerRadius x:Key="Breeze.RadiusSmall">4</CornerRadius>
+    <CornerRadius x:Key="Breeze.RadiusMedium">5</CornerRadius>
+    <CornerRadius x:Key="Breeze.RadiusCard">8</CornerRadius>
+    <CornerRadius x:Key="Breeze.RadiusPill">11</CornerRadius>
+
+    <!-- Font Hierarchy (updated live by BreezeThemeManager.SetFontScale) -->
+    <FontFamily x:Key="Breeze.FontFamily">Noto Sans, Segoe UI Variable Text, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="Breeze.MonoFontFamily">JetBrains Mono, Cascadia Mono, Consolas, monospace</FontFamily>
+
+    <sys:Double x:Key="Breeze.FontSizeMicro">10.5</sys:Double>
+    <sys:Double x:Key="Breeze.FontSizeSmall">11.5</sys:Double>
+    <sys:Double x:Key="Breeze.FontSizeBase">13</sys:Double>
+    <sys:Double x:Key="Breeze.FontSizeSubtitle">14</sys:Double>
+    <sys:Double x:Key="Breeze.FontSizeHeading">16</sys:Double>
+    <sys:Double x:Key="Breeze.FontSizeTitle">21</sys:Double>
+
+    <!-- ==================== DEFAULT BREEZE DARK PALETTE (swapped live by BreezeThemeManager) ==================== -->
+    <SolidColorBrush x:Key="Breeze.HeaderBg" Color="#292C30"/>
+    <SolidColorBrush x:Key="Breeze.HeaderInactiveBg" Color="#232629"/>
+    <SolidColorBrush x:Key="Breeze.SidebarBg" Color="#232629"/>
+    <SolidColorBrush x:Key="Breeze.WindowBg" Color="#202326"/>
+    <SolidColorBrush x:Key="Breeze.ViewBg" Color="#1B1E20"/>
+    <SolidColorBrush x:Key="Breeze.CardBg" Color="#25292D"/>
+    <SolidColorBrush x:Key="Breeze.ElevatedBg" Color="#2A2E33"/>
+    <SolidColorBrush x:Key="Breeze.PopupBg" Color="#262A2E"/>
+    <SolidColorBrush x:Key="Breeze.TooltipBg" Color="#31363B"/>
+    <SolidColorBrush x:Key="Breeze.InputBg" Color="#181B1E"/>
+    <SolidColorBrush x:Key="Breeze.RowHoverBg" Color="#0CFFFFFF"/>
+    <SolidColorBrush x:Key="Breeze.RowSeparator" Color="#32363B"/>
+    <SolidColorBrush x:Key="Breeze.BorderSubtle" Color="#363B41"/>
+    <SolidColorBrush x:Key="Breeze.BorderStrong" Color="#4D535A"/>
+    <SolidColorBrush x:Key="Breeze.FrameBorder" Color="#3F444A"/>
+    <SolidColorBrush x:Key="Breeze.TrackBg" Color="#3A3F45"/>
+    <SolidColorBrush x:Key="Breeze.TextPrimary" Color="#FCFCFC"/>
+    <SolidColorBrush x:Key="Breeze.TextSecondary" Color="#A7B0B9"/>
+    <SolidColorBrush x:Key="Breeze.TextMuted" Color="#737C85"/>
+    <SolidColorBrush x:Key="Breeze.TextInactive" Color="#7F878F"/>
+    <SolidColorBrush x:Key="Breeze.ButtonTop" Color="#363B41"/>
+    <SolidColorBrush x:Key="Breeze.ButtonBottom" Color="#2D3136"/>
+    <SolidColorBrush x:Key="Breeze.ButtonHoverBg" Color="#3B4148"/>
+    <SolidColorBrush x:Key="Breeze.ButtonPressedBg" Color="#24282C"/>
+    <SolidColorBrush x:Key="Breeze.KnobTop" Color="#F6F7F8"/>
+    <SolidColorBrush x:Key="Breeze.KnobBottom" Color="#D3D8DD"/>
+    <SolidColorBrush x:Key="Breeze.ScrollThumb" Color="#5E656E"/>
+    <SolidColorBrush x:Key="Breeze.Danger" Color="#DA4453"/>
+    <SolidColorBrush x:Key="Breeze.DangerSoft" Color="#29DA4453"/>
+    <SolidColorBrush x:Key="Breeze.Positive" Color="#27AE60"/>
+    <SolidColorBrush x:Key="Breeze.PositiveSoft" Color="#2927AE60"/>
+    <SolidColorBrush x:Key="Breeze.Warning" Color="#F67400"/>
+    <SolidColorBrush x:Key="Breeze.WarningSoft" Color="#29F67400"/>
+    <SolidColorBrush x:Key="Breeze.Info" Color="#3DAEE9"/>
+    <SolidColorBrush x:Key="Breeze.InfoSoft" Color="#293DAEE9"/>
+    <SolidColorBrush x:Key="Breeze.Scrim" Color="#84000000"/>
+    <SolidColorBrush x:Key="Breeze.WindowBorderColorRef" Color="#3F444A"/>
+    <SolidColorBrush x:Key="Breeze.CircleGrayFill" Color="#525860"/>
+    <SolidColorBrush x:Key="Breeze.CircleGrayStroke" Color="#676E78"/>
+    <SolidColorBrush x:Key="Breeze.CircleGrayGlyph" Color="#EFF0F1"/>
+    <SolidColorBrush x:Key="Breeze.CircleInactiveFill" Color="#3C4147"/>
+    <SolidColorBrush x:Key="Breeze.OverlayHighlight" Color="#14FFFFFF"/>
+
+    <LinearGradientBrush x:Key="Breeze.ButtonGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#363B41" Offset="0"/>
+        <GradientStop Color="#2D3136" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Breeze.KnobGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F6F7F8" Offset="0"/>
+        <GradientStop Color="#D3D8DD" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Accent Tokens -->
+    <SolidColorBrush x:Key="Breeze.Accent" Color="#3DAEE9"/>
+    <SolidColorBrush x:Key="Breeze.AccentHover" Color="#5CBBEF"/>
+    <SolidColorBrush x:Key="Breeze.AccentPressed" Color="#328FC0"/>
+    <SolidColorBrush x:Key="Breeze.AccentSoft" Color="#383DAEE9"/>
+    <SolidColorBrush x:Key="Breeze.AccentFocus" Color="#B83DAEE9"/>
+    <SolidColorBrush x:Key="Breeze.AccentContrastText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Breeze.AccentInactive" Color="#4C778E"/>
+
+</ResourceDictionary>

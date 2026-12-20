@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sidg.Breeze.Wpf/Sidg.Breeze.Wpf.csproj" />
+    <Project Path="src/Sidg.Demo/Sidg.Demo.csproj" />
+  </Folder>
+</Solution>

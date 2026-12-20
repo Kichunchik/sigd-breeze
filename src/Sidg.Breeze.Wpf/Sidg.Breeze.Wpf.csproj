@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Sidg.Breeze.Wpf</RootNamespace>
+    <AssemblyName>Sidg.Breeze.Wpf</AssemblyName>
+
+    <!-- NuGet package metadata (zero external dependencies) -->
+    <IsPackable>true</IsPackable>
+    <PackageId>Sidg.Breeze.Wpf</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Kichunchik</Authors>
+    <Description>Lightweight, zero-dependency KDE Plasma 6 (Breeze Dark &amp; Breeze Light) UI toolkit and custom DWM window library for .NET WPF.</Description>
+    <PackageTags>wpf;kde;plasma;breeze;theme;ui;dwm;mica;acrylic</PackageTags>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>

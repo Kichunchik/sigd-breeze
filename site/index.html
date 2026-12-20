@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#232629">
+  <title>Sidg Breeze — интерфейсы KDE Plasma 6 для WPF</title>
+  <meta name="description" content="Sidg.Breeze.Wpf — библиотека для .NET 10 с физикой окон, светлой и тёмной темами Breeze и готовыми компонентами. Попробуйте демо и соберите первое окно.">
+  <link rel="icon" type="image/svg+xml" href="assets/sidg.svg">
+  <link rel="preload" href="assets/range.svg" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="showcase.css">
+  <script src="motion.js" defer></script>
+  <script src="demo.js" defer></script>
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.58 4.58l1.77 1.77m11.3 11.3 1.77 1.77M4.58 19.42l1.77-1.77m11.3-11.3 1.77-1.77"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.8 14.1A9.15 9.15 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/>
+    </symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.7c0-1 .93-1.52 1.8-1l12 7.3a1.14 1.14 0 0 1 0 2l-12 7.3c-.87.52-1.8 0-1.8-1z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 2h9.4v9.4H2zm10.6 0H22v9.4h-9.4zM2 12.6h9.4V22H2zm10.6 0H22V22h-9.4z"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24">
+      <path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12m-9-5 9 5 9-5M7.5 4.5l9 5"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.3 5.2L20 6.8" stroke-width="2.6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 0 0 0 18 2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H17A4 4 0 0 0 21 11c0-4.65-4.1-8-9-8Z"/>
+      <path d="M7 12h.1M9.4 8h.1m4.2-1h.1M17 10h.1" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="i-move" viewBox="0 0 24 24">
+      <path d="M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3m7-13v20M9 5l3-3 3 3M9 19l3 3 3-3"/>
+    </symbol>
+    <symbol id="i-shake" viewBox="0 0 24 24">
+      <rect x="6.5" y="4" width="11" height="16" rx="2.5" transform="rotate(12 12 12)"/>
+      <path d="M3.6 5a13 13 0 0 0-1.7 8.5m18.5 5.6a13 13 0 0 0 1.7-8.5"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M4 10a8.3 8.3 0 1 1 .45 5M4 4v6h6"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2 12C7 2 17 2 22 12 17 22 7 22 2 12Z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 20a2.3 2.3 0 0 0 4 0M5.5 9a6.5 6.5 0 0 1 13 0c0 5 2.4 5.4 2.4 7a1 1 0 0 1-1 1H4.1a1 1 0 0 1-1-1c0-1.6 2.4-2 2.4-7Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M4 7h4m6 0h6M4 17h8m6 0h2"/><circle cx="11" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+    </symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M3 3l18 7-8 3-3 8z"/></symbol>
+    <symbol id="b-appearance" viewBox="0 0 16 16"><path d="M8 1.5A6.5 6.5 0 1 0 14.5 8C14.5 6.3 13 5.5 11.4 5.5H10A1.5 1.5 0 0 1 8.5 4V2.5A1 1 0 0 0 8 1.5Z M4.8 7.2A.8.8 0 1 1 4.8 7.19M6.6 4.5A.8.8 0 1 1 6.6 4.49M5.8 10.5A.8.8 0 1 1 5.8 10.49"/></symbol>
+    <symbol id="b-controls" viewBox="0 0 16 16"><path d="M2 4.5h12M2 11.5h12M5.5 2.5v4M10.5 9.5v4"/></symbol>
+    <symbol id="b-navigation" viewBox="0 0 16 16"><path d="M2 4h12M2 8h8M2 12h12M11.5 6l2.5 2-2.5 2"/></symbol>
+    <symbol id="b-config" viewBox="0 0 16 16"><path d="M8 2l1.5 1.5H12v2.4L14 8l-2 2.1v2.4H9.5L8 14l-1.5-1.5H4v-2.4L2 8l2-2.1V3.5h2.5Z"/><circle cx="8" cy="8" r="2.1"/></symbol>
+    <symbol id="b-down" viewBox="0 0 18 18"><path d="m5.2 7.1 3.8 3.8 3.8-3.8"/></symbol>
+  </svg>
+
+  <a class="skip" href="#features">Перейти к демонстрации</a>
+  <header class="site-header">
+    <div class="wrap navbar">
+      <a class="brand" href="#overview" aria-label="Sidg — к началу">
+        <img src="assets/sidg.svg" alt="" width="40" height="40">Sidg
+      </a>
+      <nav id="nav" aria-label="Разделы сайта">
+        <a href="#overview" aria-current="location">Обзор</a>
+        <a href="#themes">Темы</a>
+        <a href="#components">Компоненты</a>
+        <a href="#install">Установка</a>
+      </nav>
+      <div class="nav-tools">
+        <label class="motion-label"><input class="switch" id="motion" type="checkbox" checked>Анимации</label>
+        <button type="button" class="icon-button site-theme" data-site-theme aria-label="Светлая тема" title="Светлая тема">
+          <svg class="icon as-sun"><use href="#i-sun"/></svg>
+          <svg class="icon as-moon"><use href="#i-moon"/></svg>
+        </button>
+        <button type="button" class="icon-button menu-toggle" aria-controls="nav" aria-label="Меню" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="atmosphere" aria-hidden="true">
+        <div class="aurora"></div>
+        <canvas class="stars"></canvas>
+        <span class="moon"></span><span class="meteor"></span>
+        <div class="mountains"></div>
+      </div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Sidg Breeze</h1>
+        <p>Окна и компоненты в стиле KDE Plasma 6 для&nbsp;WPF&nbsp;и&nbsp;.NET&nbsp;10</p>
+        <div class="hero-actions">
+          <a href="downloads/Sidg.Breeze.Wpf.1.0.0.nupkg" download class="button primary"><svg class="icon"><use href="#i-download"/></svg>Скачать 1.0.0</a>
+          <button class="button secondary" data-launch-demo><svg class="icon"><use href="#i-expand"/></svg>Открыть демо</button>
+        </div>
+      </div>
+      <div id="features" aria-label="Интерактивное демо Sidg.Breeze.Wpf">
+        <div id="desktop-host">
+          <div class="desktop" id="desktop">
+            <div class="app-window side-left" id="app-window">
+              <div class="window-inner">
+                <div class="titlebar">
+                  <button class="drag" aria-label="Переместить окно стрелками или перетаскиванием" title="Потяните за заголовок или используйте стрелки">
+                    <strong>Sidg.Breeze.Wpf</strong><span id="subtitle"> — Оформление</span>
+                  </button>
+                  <div class="window-tools">
+                    <button data-win="close" aria-label="Закрыть окно"><svg class="icon"><use href="#i-close"/></svg></button>
+                    <button data-win="min" aria-label="Свернуть окно"><svg class="icon"><use href="#b-down"/></svg></button>
+                    <button data-win="max" aria-label="Развернуть окно"><svg class="icon"><use href="#b-down"/></svg></button>
+                  </div>
+                </div>
+                <div class="window-body">
+                  <div class="window-rail" role="group" aria-label="Настройки окна">
+                    <label class="nav-search"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="nav-search" aria-label="Поиск по разделам" placeholder="Поиск (Ctrl+F)…"></label>
+                    <p class="group-heading">Разделы</p>
+                    <button data-view="appearance" aria-label="Оформление" title="Оформление" aria-pressed="true"><svg class="icon"><use href="#b-appearance"/></svg><span>Оформление</span></button>
+                    <button data-view="controls" aria-label="Компоненты API" title="Компоненты API" aria-pressed="false"><svg class="icon"><use href="#b-controls"/></svg><span>Компоненты API</span></button>
+                    <button data-view="navigation" aria-label="Навигация (PageStack)" title="Навигация (PageStack)" aria-pressed="false"><svg class="icon"><use href="#b-navigation"/></svg><span>Навигация (PageStack)</span></button>
+                    <button data-view="config" aria-label="Конфиг и диагностика" title="Конфиг и диагностика" aria-pressed="false"><svg class="icon"><use href="#b-config"/></svg><span>Конфиг и диагностика</span></button>
+                    <p id="empty-nav" hidden>Ничего не найдено</p>
+                    <p class="hotkeys"><b>Горячие клавиши</b>Ctrl+F — поиск · Esc — закрыть<br>Alt+← — назад</p>
+                  </div>
+                  <div class="window-page">
+                    <div data-page="appearance">
+                      <h3>Оформление</h3>
+                      <p class="description">Настройки сразу применяются к окну. Сохраните их в kdeglobals.json.</p>
+                      <h4 class="group-heading">Тема и окно</h4>
+                      <div class="form-card">
+                        <label class="form-row"><span>Цветовая схема<small>Переключение без перезапуска.</small></span><select id="app-theme"><option value="Dark">Breeze Dark</option><option value="Light">Breeze Light</option></select></label>
+                        <label class="form-row"><span>Кнопки заголовка<small>Расположение кнопок управления окном.</small></span><select id="app-side"><option value="Left">Слева (macOS)</option><option value="Right">Справа (KDE)</option></select></label>
+                      </div>
+                      <h4 class="group-heading">Эффекты окна (KWin)</h4>
+                      <div class="form-card">
+                        <label class="form-row"><span>Желейные окна (Wobbly Windows)<small>Перетащите окно за заголовок, чтобы увидеть эффект.</small></span><input id="app-wobble" type="checkbox" class="switch" checked></label>
+                        <div class="form-row">
+                          <label for="app-intensity">Интенсивность Wobbly</label>
+                          <div class="strength"><output for="app-intensity" id="intensity-label">85%</output><input id="app-intensity" type="range" min="20" max="150" step="5" value="85"><button class="app-action" data-shake>Потрясти</button></div>
+                        </div>
+                        <label class="form-row"><span>Анимации сворачивания и разворачивания</span><input id="app-animation" type="checkbox" class="switch" checked></label>
+                      </div>
+                      <h4 class="group-heading">Акцентный цвет</h4>
+                      <div class="form-card">
+                        <div class="form-row"><span>Пресеты Plasma</span><div role="group" aria-label="Акцент окна" class="swatches" data-swatches></div></div>
+                        <label class="form-row"><span>Свой цвет</span><span class="color-input"><span class="accent-readout"></span><input id="custom-color" type="color" value="#3daee9"></span></label>
+                      </div>
+                    </div>
+                    <div data-page="controls" hidden>
+                      <h3>Компоненты API</h3>
+                      <h4 class="group-heading">Ввод и значения</h4>
+                      <div class="form-card">
+                        <label class="form-row">SpinBox<input id="demo-value" type="number" min="0" max="100" value="64"></label>
+                        <label class="form-row">Slider<input id="demo-slider" type="range" min="0" max="100" value="64"></label>
+                        <label class="form-row">ProgressBar<progress max="100" id="demo-progress" value="64"></progress></label>
+                      </div>
+                      <h4 class="group-heading">Переключатели и выбор</h4>
+                      <div class="form-card">
+                        <label class="form-row">BreezeSwitch<input class="switch" type="checkbox" checked></label>
+                        <label class="form-row">CheckBox<input type="checkbox" checked></label>
+                      </div>
+                    </div>
+                    <div data-page="navigation" hidden>
+                      <h3>Навигация (PageStack)</h3>
+                      <p class="description">Переходы с историей страниц. Alt+← возвращает на предыдущий уровень.</p>
+                      <div class="form-card">
+                        <div class="form-row"><span id="depth">Уровень 1</span><div class="page-actions"><button class="app-action" id="app-back" hidden>← Назад</button><button class="app-action paint" id="app-next">Дальше →</button></div></div>
+                      </div>
+                    </div>
+                    <div data-page="config" hidden>
+                      <h3>Конфиг и диагностика</h3>
+                      <p class="description" id="dimensions"></p>
+                      <h4 class="group-heading">kdeglobals.json</h4>
+                      <pre tabindex="0" id="config-preview" aria-label="Настройки окна"></pre>
+                    </div>
+                  </div>
+                </div>
+                <div class="window-status">
+                  <span id="status" role="status">Настройки можно сохранить в kdeglobals.json</span>
+                  <button class="app-action" id="app-reset">Сбросить</button>
+                  <button class="app-action paint" data-config title="Скачать kdeglobals.json">Сохранить</button>
+                </div>
+              </div>
+            </div>
+            <button id="restore" class="button secondary" hidden><img src="assets/sidg.svg" width="24" height="24" alt=""><span>Открыть окно</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-tools">
+        <span><svg class="icon"><use href="#i-move"/></svg>Потяните окно за заголовок</span>
+        <button class="text-button" data-reset><svg class="icon"><use href="#i-refresh"/></svg>В центр</button>
+      </div>
+    </section>
+
+    <section class="chapter themes" aria-labelledby="themes-heading" id="themes">
+      <div class="wrap">
+        <div class="theme-copy" data-reveal>
+          <h2 id="themes-heading">Темы Breeze</h2>
+          <p class="lead">Сравните два снимка приложения Sidg.Demo. Потяните разделитель, чтобы увидеть, как меняются фон, текст и элементы управления.</p>
+          <div class="theme-modes" role="group" aria-label="Сравнить темы">
+            <button data-compare="100"><svg class="icon"><use href="#i-sun"/></svg>Light</button>
+            <button data-compare="50" aria-pressed="true">Обе</button>
+            <button data-compare="0"><svg class="icon"><use href="#i-moon"/></svg>Dark</button>
+          </div>
+          <p>В приложении за смену темы отвечает <code>BreezeThemeManager</code>. Цвета обновляются без перезапуска окна.</p>
+        </div>
+        <div class="compare" data-reveal="scene">
+          <img src="assets/breeze-dark.png" loading="lazy" width="1080" height="730" alt="Компоненты Sidg.Demo в теме Breeze Dark">
+          <img class="day-side" src="assets/breeze-light.png" loading="lazy" width="1080" height="730" alt="Те же компоненты в теме Breeze Light">
+          <div class="splitter" aria-hidden="true"><span><svg class="icon"><use href="#i-compare"/></svg></span></div>
+          <input class="comparison" id="comparison" type="range" min="0" max="100" value="50" aria-label="Доля светлой темы" aria-valuetext="50% светлой темы">
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter components" id="components" aria-labelledby="components-heading">
+      <div class="wrap">
+        <h2 id="components-heading" data-reveal>Компоненты</h2>
+        <p class="lead" data-reveal>Шесть интерактивных примеров. Кнопка <code>&lt;/&gt;</code> открывает код для WPF.</p>
+        <div class="control-grid">
+          <article class="cell" data-reveal>
+            <div class="cell-scene">
+              <label class="big-switch"><input class="switch" type="checkbox" id="live-switch" checked aria-label="Попробовать BreezeSwitch"></label>
+            </div>
+            <div class="cell-caption"><h3>BreezeSwitch</h3><button class="icon-button" data-snippet="BreezeSwitch" aria-label="Код BreezeSwitch"><svg class="icon"><use href="#i-code"/></svg></button></div>
+          </article>
+          <article class="cell" data-reveal>
+            <div class="cell-scene">
+              <div class="spin-demo">
+                <div class="spin-box">
+                  <button class="icon-button" data-step="-5" aria-label="Уменьшить"><svg class="icon"><use href="#i-minus"/></svg></button>
+                  <input type="number" id="spin" min="0" max="100" step="5" value="65" aria-label="Значение от 0 до 100">
+                  <button class="icon-button" data-step="5" aria-label="Увеличить"><svg class="icon"><use href="#i-plus"/></svg></button>
+                </div>
+                <input type="range" id="spin-range" min="0" max="100" step="5" value="65" aria-label="Ползунок SpinBox">
+              </div>
+            </div>
+            <div class="cell-caption"><h3>SpinBox</h3><button class="icon-button" data-snippet="SpinBox" aria-label="Код SpinBox"><svg class="icon"><use href="#i-code"/></svg></button></div>
+          </article>
+          <article class="cell" data-reveal>
+            <div class="cell-scene">
+              <div class="search-demo">
+                <label><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Найти компонент" autocomplete="off" aria-label="Поиск по шести примерам"></label>
+                <div class="results" id="results" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="cell-caption"><h3>SearchField</h3><button class="icon-button" data-snippet="SearchField" aria-label="Код SearchField"><svg class="icon"><use href="#i-code"/></svg></button></div>
+          </article>
+          <article class="cell" data-reveal>
+            <div class="cell-scene">
+              <button class="demo-action" id="notify"><svg class="icon"><use href="#i-bell"/></svg>Уведомить</button>
+            </div>
+            <div class="cell-caption"><h3>NotificationToast</h3><button class="icon-button" data-snippet="NotificationToast" aria-label="Код NotificationToast"><svg class="icon"><use href="#i-code"/></svg></button></div>
+          </article>
+          <article class="cell" data-reveal>
+            <div class="cell-scene">
+              <div class="pages-demo">
+                <button id="page-next"><svg class="icon"><use href="#i-layers"/></svg><span>Страница 1</span><svg class="icon"><use href="#i-right"/></svg></button>
+              </div>
+            </div>
+            <div class="cell-caption"><h3>PageStack</h3><button class="icon-button" data-snippet="PageStack" aria-label="Код PageStack"><svg class="icon"><use href="#i-code"/></svg></button></div>
+          </article>
+          <article class="cell" data-reveal>
+            <div class="cell-scene">
+              <button class="demo-action" data-open="sheet"><svg class="icon"><use href="#i-expand"/></svg>Открыть панель</button>
+            </div>
+            <div class="cell-caption"><h3>OverlaySheet</h3><button class="icon-button" data-snippet="OverlaySheet" aria-label="Код OverlaySheet"><svg class="icon"><use href="#i-code"/></svg></button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter install" id="install" aria-labelledby="install-heading">
+      <div class="wrap">
+        <h2 id="install-heading" data-reveal>Установка Sidg.Breeze.Wpf</h2>
+        <p class="lead" data-reveal>Для Windows с .NET 10 SDK. Начните с пустого проекта WPF или скачайте готовый пример.</p>
+        <div class="installation" data-reveal>
+          <div class="steps" role="group" aria-label="Шаги установки">
+            <button data-step-id="package" aria-pressed="true"><b>01</b><span>Подключите пакет</span></button>
+            <button data-step-id="resources" aria-pressed="false"><b>02</b><span>Добавьте стили</span></button>
+            <button data-step-id="theme" aria-pressed="false"><b>03</b><span>Включите тему</span></button>
+            <button data-step-id="xaml" aria-pressed="false"><b>04</b><span>Создайте окно</span></button>
+            <button data-step-id="launch" aria-pressed="false"><b>05</b><span>Запустите приложение</span></button>
+          </div>
+          <div class="editor">
+            <div class="editor-title"><span id="filename">PowerShell</span><button class="text-button copy" data-copy="install-code"><svg class="icon"><use href="#i-copy"/></svg>Копировать</button></div>
+            <p id="step-description"></p>
+            <pre tabindex="0" aria-label="Код шага"><code id="install-code"></code></pre>
+            <button class="text-button" id="next-instruction"><span>Следующий шаг</span><svg class="icon go"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="downloads" data-reveal>
+          <a download href="downloads/Sidg.Breeze.Wpf.1.0.0.nupkg" class="button primary"><svg class="icon"><use href="#i-download"/></svg>Скачать .nupkg</a>
+          <a download href="downloads/Sidg.Hello.zip" class="button secondary"><svg class="icon"><use href="#i-package"/></svg>Проект-пример .zip</a>
+        </div>
+      </div>
+    </section>
+    <section class="chapter faq" aria-labelledby="faq-heading">
+      <div class="wrap questions">
+        <h2 id="faq-heading" data-reveal>Частые вопросы</h2>
+        <div data-reveal>
+          <details>
+            <summary>На каких платформах работает Sidg Breeze?<svg class="icon"><use href="#i-plus"/></svg></summary>
+            <p>Библиотека рассчитана на WPF под Windows и использует Win32 и DWM. Целевая платформа проекта — <code>net10.0-windows</code>. На этой странице работает веб-демонстрация поведения компонентов.</p>
+          </details>
+          <details>
+            <summary>Нужны ли сторонние пакеты?<svg class="icon"><use href="#i-plus"/></svg></summary>
+            <p>У Sidg.Breeze.Wpf 1.0.0 нет внешних NuGet-зависимостей. Для разработки нужны .NET 10 SDK и проект WPF с включённым <code>UseWPF</code>.</p>
+          </details>
+          <details>
+            <summary>Как перенести настройки из демо?<svg class="icon"><use href="#i-plus"/></svg></summary>
+            <p>Выберите тему и акцент в окне демо. Нажмите «Сохранить» и положите скачанный <code>kdeglobals.json</code> рядом с .exe. При запуске <code>BreezeThemeManager</code> загрузит файл. Настройки самого окна можно применить через его свойства, как в проекте-примере.</p>
+          </details>
+          <details>
+            <summary>Можно ли отключить движение?<svg class="icon"><use href="#i-plus"/></svg></summary>
+            <p>В приложении задайте <code>IsWobblyEnabled="False"</code> и <code>AreWindowAnimationsEnabled="False"</code> у окна. Вызов <code>BreezeThemeManager.Current.SetAnimationSpeed(0)</code> отключит анимации компонентов. На сайте используйте переключатель «Анимации» вверху.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="#overview" class="brand"><img src="assets/sidg.svg" width="32" height="32" alt="">Sidg</a>
+      <span>Sidg.Breeze.Wpf &nbsp;·&nbsp; Kichunchik</span>
+      <button class="text-button" data-open="release">Версия 1.0.0</button>
+      <a href="#overview" class="text-button">Наверх <svg class="icon up"><use href="#i-right"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="release" class="panel" aria-labelledby="release-heading">
+    <button class="icon-button dismiss" data-dismiss aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button>
+    <img src="assets/sidg.svg" width="48" height="48" alt="">
+    <h2 id="release-heading">Sidg Breeze 1.0.0</h2>
+    <p>Первая версия библиотеки для WPF и .NET 10.</p>
+    <ul>
+      <li>Окно BreezeWindow с пружинной физикой и анимацией сворачивания.</li>
+      <li>Светлая и тёмная палитры, живой акцент и настройки в JSON.</li>
+      <li>Формы, диалоги, уведомления и навигация по страницам.</li>
+    </ul>
+    <a href="downloads/Sidg.Breeze.Wpf.1.0.0.nupkg" download class="button primary"><svg class="icon"><use href="#i-download"/></svg>Скачать пакет</a>
+  </dialog>
+  <dialog id="demo" aria-labelledby="demo-heading">
+    <div class="demo-heading">
+      <h2 id="demo-heading">Веб-демо Sidg Breeze</h2>
+      <button class="icon-button" data-dismiss aria-label="Закрыть демо"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="full-desktop"></div>
+    <div class="demo-info">
+      <span><svg class="icon"><use href="#i-move"/></svg>Потяните окно за заголовок</span>
+      <button class="text-button" data-reset><svg class="icon"><use href="#i-refresh"/></svg>В центр</button>
+      <button class="text-button" data-config><svg class="icon"><use href="#i-download"/></svg>Скачать JSON</button>
+    </div>
+  </dialog>
+  <dialog id="sheet" class="panel" aria-labelledby="sheet-title">
+    <button class="icon-button dismiss" data-dismiss aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button>
+    <p class="eyebrow"><svg class="icon"><use href="#i-layers"/></svg>OverlaySheet</p>
+    <h2 id="sheet-title">Поверх окна</h2>
+    <p>Так открывается панель с затемнением фона. Её можно закрыть клавишей Esc, кнопкой или щелчком за пределами панели.</p>
+    <button data-dismiss class="button primary">Готово <svg class="icon"><use href="#i-check"/></svg></button>
+  </dialog>
+  <dialog id="snippet" class="panel" aria-labelledby="snippet-title">
+    <button class="icon-button dismiss" data-dismiss aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button>
+    <p class="eyebrow"><svg class="icon"><use href="#i-code"/></svg>Пример для WPF</p>
+    <h2 id="snippet-title"></h2>
+    <p id="snippet-info"></p>
+    <div class="editor">
+      <div class="editor-title"><span id="snippet-lang"></span><button class="text-button copy" data-copy="snippet-code"><svg class="icon"><use href="#i-copy"/></svg>Копировать</button></div>
+      <pre tabindex="0" aria-label="Код компонента"><code id="snippet-code"></code></pre>
+    </div>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true"><svg class="icon"><use href="#i-check"/></svg><span></span></div>
+</body>
+</html>

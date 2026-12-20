@@ -1,0 +1,212 @@
+<controls:BreezeWindow x:Class="Sidg.Demo.MainWindow"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:controls="clr-namespace:Sidg.Breeze.Wpf.Controls;assembly=Sidg.Breeze.Wpf"
+                       Title="Sidg.Breeze.Wpf"
+                       Subtitle="Оформление"
+                       Width="1080"
+                       Height="730"
+                       MinWidth="820"
+                       MinHeight="540"
+                       WindowStartupLocation="CenterScreen"
+                       PreviewKeyDown="Window_PreviewKeyDown">
+
+    <controls:BreezeWindow.Resources>
+        <!-- Sidebar navigation button (uses single moving pill outside) -->
+        <Style x:Key="SidebarNavButton" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Margin" Value="8,2"/>
+            <Setter Property="Foreground" Value="{DynamicResource Breeze.TextSecondary}"/>
+            <Setter Property="FontFamily" Value="{StaticResource Breeze.FontFamily}"/>
+            <Setter Property="FontSize" Value="{DynamicResource Breeze.FontSizeBase}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource BreezeFocusVisual}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="14,0,10,0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Breeze.RowHoverBg}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Breeze.TextPrimary}"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Active">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Breeze.AccentSoft}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Breeze.TextPrimary}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </controls:BreezeWindow.Resources>
+
+    <controls:BreezeWindow.FooterContent>
+        <Border Background="{DynamicResource Breeze.HeaderBg}"
+                BorderBrush="{DynamicResource Breeze.BorderSubtle}"
+                BorderThickness="0,1,0,0"
+                Padding="18,9">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="7" Height="7" Fill="{DynamicResource Breeze.Accent}" Margin="0,0,9,0"/>
+                    <TextBlock x:Name="StatusText"
+                               Text="Все настройки реально влияют на окно и сохраняются в kdeglobals.json."
+                               FontSize="{DynamicResource Breeze.FontSizeSmall}"
+                               Foreground="{DynamicResource Breeze.TextSecondary}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Сбросить" Margin="0,0,8,0" Click="ResetDefaults_Click"/>
+                    <Button Style="{StaticResource Breeze.Button.Primary}" Content="Сохранить" Click="SaveConfig_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </controls:BreezeWindow.FooterContent>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== SIDEBAR (NO FAKE PROFILE!) ==================== -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource Breeze.SidebarBg}"
+                BorderBrush="{DynamicResource Breeze.BorderSubtle}"
+                BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Real SearchField (Ctrl+F) -->
+                <controls:SearchField x:Name="NavSearch"
+                                      Grid.Row="0"
+                                      Margin="10,12,10,8"
+                                      Placeholder="Поиск (Ctrl+F)..."
+                                      TextChanged="NavSearch_TextChanged"/>
+
+                <!-- Navigation items with a SINGLE smoothly animated active pill -->
+                <Grid Grid.Row="1" Margin="0,2,0,0">
+                    <StackPanel x:Name="NavPanel">
+                        <TextBlock Text="РАЗДЕЛЫ"
+                                   FontSize="{DynamicResource Breeze.FontSizeMicro}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Breeze.TextMuted}"
+                                   Margin="18,6,0,6"/>
+
+                        <Button x:Name="NavAppearance" Style="{StaticResource SidebarNavButton}" Tag="Active" Click="NavItem_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Breeze.Icon.Appearance}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeThickness="1.4" Fill="Transparent"
+                                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,11,0"/>
+                                <TextBlock Text="Оформление" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavControls" Style="{StaticResource SidebarNavButton}" Click="NavItem_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Breeze.Icon.Controls}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeThickness="1.5" StrokeStartLineCap="Round"
+                                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,11,0"/>
+                                <TextBlock Text="Компоненты API" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavNavigation" Style="{StaticResource SidebarNavButton}" Click="NavItem_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Breeze.Icon.Navigation}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"
+                                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,11,0"/>
+                                <TextBlock Text="Навигация (PageStack)" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavConfig" Style="{StaticResource SidebarNavButton}" Click="NavItem_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Breeze.Icon.Config}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeThickness="1.35" StrokeLineJoin="Round" Fill="Transparent"
+                                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,11,0"/>
+                                <TextBlock Text="Конфиг и диагностика" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Single gliding Breeze indicator pill -->
+                    <Border x:Name="ActiveNavPill"
+                            Width="3" Height="20"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="11,0,0,0"
+                            CornerRadius="1.5"
+                            Background="{DynamicResource Breeze.Accent}"
+                            IsHitTestVisible="False">
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="ActivePillY" Y="0"/>
+                        </Border.RenderTransform>
+                    </Border>
+                </Grid>
+
+                <!-- Real keyboard hints footer instead of fake profile -->
+                <Border Grid.Row="2"
+                        BorderBrush="{DynamicResource Breeze.BorderSubtle}"
+                        BorderThickness="0,1,0,0"
+                        Padding="14,10">
+                    <StackPanel>
+                        <TextBlock Text="Горячие клавиши"
+                                   FontSize="{DynamicResource Breeze.FontSizeMicro}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Breeze.TextMuted}"
+                                   Margin="0,0,0,4"/>
+                        <TextBlock FontSize="{DynamicResource Breeze.FontSizeMicro}"
+                                   Foreground="{DynamicResource Breeze.TextSecondary}"
+                                   Text="Ctrl+F — поиск • Esc — закрыть"/>
+                        <TextBlock FontSize="{DynamicResource Breeze.FontSizeMicro}"
+                                   Foreground="{DynamicResource Breeze.TextSecondary}"
+                                   Text="Alt+← — назад • Win+↑/↓/←/→ — snap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <Grid Grid.Column="1" Background="{DynamicResource Breeze.ViewBg}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,22,28,28">
+                <controls:PageStack x:Name="MainPageStack" MaxWidth="780" HorizontalAlignment="Stretch"/>
+            </ScrollViewer>
+
+            <!-- Reusable OverlaySheet Modal -->
+            <controls:OverlaySheet x:Name="DemoSheet" Header="OverlaySheet — модальный диалог">
+                <StackPanel>
+                    <TextBlock TextWrapping="Wrap"
+                               Foreground="{DynamicResource Breeze.TextSecondary}"
+                               Margin="0,0,0,14"
+                               Text="Это реальный Kirigami-подобный OverlaySheet внутри окна. Нажми Esc, кликни по затемнению или нажми кнопку ниже, чтобы закрыть."/>
+                    <controls:InlineMessage MessageType="Positive"
+                                            Title="Подсказка"
+                                            Text="Анимация открытия и закрытия учитывает множитель AnimationSpeed и системную настройку Windows."/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Показать Toast" Margin="0,0,8,0" Click="SheetToast_Click"/>
+                        <Button Style="{StaticResource Breeze.Button.Primary}" Content="Закрыть" Click="CloseSheet_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </controls:OverlaySheet>
+
+            <!-- Reusable Toast Banner -->
+            <controls:NotificationToast x:Name="Toast"/>
+        </Grid>
+    </Grid>
+</controls:BreezeWindow>

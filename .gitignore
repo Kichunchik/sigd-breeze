@@ -1,0 +1,24 @@
+# .NET build output and local settings
+[Bb]in/
+[Oo]bj/
+/artifacts/
+kdeglobals.json
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pubxml.user
+.vs/
+.idea/
+TestResults/
+
+# Local project notes and environment files
+/Todo.md
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+Thumbs.db
+.DS_Store
